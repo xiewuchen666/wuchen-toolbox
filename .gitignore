@@ -1,0 +1,11 @@
+.DS_Store
+.reasonix/
+node_modules/
+dist/
+release/
+release-assets/
+*.tsbuildinfo
+*.key
+*.key.pub
+.env
+.env.*
