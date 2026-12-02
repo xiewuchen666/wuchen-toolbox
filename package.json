@@ -1,7 +1,7 @@
 {
   "name": "wuchen-toolbox",
   "private": true,
-  "version": "0.1.5",
+  "version": "0.1.6",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "test": "node --test tests/*.test.mjs",
     "tauri": "tauri",
     "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build --bundles nsis",
+    "desktop:build": "tauri build --bundles msi",
     "desktop:build:mac": "tauri build --target universal-apple-darwin"
   },
   "dependencies": {

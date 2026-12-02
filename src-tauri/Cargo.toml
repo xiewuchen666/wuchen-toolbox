@@ -1,6 +1,6 @@
 [package]
 name = "wuchen-toolbox"
-version = "0.1.5"
+version = "0.1.6"
 description = "A private, local-first desktop toolbox"
 authors = ["谢无尘"]
 license = "MIT"

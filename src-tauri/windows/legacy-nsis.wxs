@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <Property Id="LEGACYNSISCURRENTUSER" Secure="yes">
+      <RegistrySearch Id="LegacyNsisCurrentUser" Root="HKCU"
+        Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\无尘百宝箱"
+        Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="LEGACYNSISMACHINE32" Secure="yes">
+      <RegistrySearch Id="LegacyNsisMachine32" Root="HKLM" Win64="no"
+        Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\无尘百宝箱"
+        Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="LEGACYNSISMACHINE64" Secure="yes">
+      <RegistrySearch Id="LegacyNsisMachine64" Root="HKLM" Win64="yes"
+        Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\无尘百宝箱"
+        Name="UninstallString" Type="raw" />
+    </Property>
+    <Condition Message="检测到旧版无尘百宝箱。请先在 Windows 的设置 → 应用 → 已安装的应用中卸载旧版，再运行此 MSI 安装包。">
+      Installed OR (NOT LEGACYNSISCURRENTUSER AND NOT LEGACYNSISMACHINE32 AND NOT LEGACYNSISMACHINE64)
+    </Condition>
+    <!-- Tauri links this fragment through its featureRefs configuration. -->
+    <Feature Id="LegacyNsisInstallCheck" Level="0" Display="hidden" />
+  </Fragment>
+</Wix>

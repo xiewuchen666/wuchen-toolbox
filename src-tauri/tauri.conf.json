@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "无尘百宝箱",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "identifier": "com.wuchen.toolbox",
   "build": {
     "frontendDist": "../dist",
@@ -31,7 +31,7 @@
   "bundle": {
     "active": true,
     "targets": [
-      "nsis"
+      "msi"
     ],
     "publisher": "谢无尘",
     "shortDescription": "轻巧、私密、高效的本地工具箱",
@@ -43,15 +43,10 @@
       "icons/icon.ico"
     ],
     "windows": {
-      "nsis": {
-        "installMode": "currentUser",
-        "languages": [
-          "SimpChinese",
-          "English"
-        ],
-        "displayLanguageSelector": true,
-        "compression": "lzma",
-        "startMenuFolder": "无尘百宝箱"
+      "wix": {
+        "language": "zh-CN",
+        "fragmentPaths": ["windows/legacy-nsis.wxs"],
+        "featureRefs": ["LegacyNsisInstallCheck"]
       }
     }
   },

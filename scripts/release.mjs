@@ -9,7 +9,7 @@ const assets = 'release-assets'
 const name = `wuchen-toolbox_${version}`
 const macInstaller = `${name}_mac_universal.dmg`
 const macUpdate = `${name}_mac_universal.app.tar.gz`
-const windowsInstaller = `${name}_windows_x64-setup.exe`
+const windowsInstaller = `${name}_windows_x64.msi`
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'))
@@ -45,8 +45,8 @@ if (command === 'collect') {
     collectFile(join(bundle, 'dmg'), '.dmg', macInstaller)
     collectFile(join(bundle, 'macos'), '.app.tar.gz', macUpdate, true)
   } else if (platform === 'windows') {
-    const bundle = 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis'
-    collectFile(bundle, '-setup.exe', windowsInstaller, true)
+    const bundle = 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi'
+    collectFile(bundle, '.msi', windowsInstaller, true)
   } else {
     throw new Error(`未知发布平台 ${platform}`)
   }
